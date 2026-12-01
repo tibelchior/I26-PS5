@@ -98,8 +98,11 @@ The result is `godot/dist/PPSA99798`.
 
 ## Releases
 
-A release, if one is made, holds only `eboot.bin`, `game.pck`, `sce_sys/` and `sce_module/`. Never include `i76/` (the
-game) or `data/` (your saves, the menu fonts, a texture pack).
+    tools/package-release.sh 1.0.0    # dist/I26-PS5-v1.0.0.zip, to share: the title and the licences
+    tools/package-private.sh 1.0.0    # dist/I26-PS5-v1.0.0-private.zip, for your own consoles: plus caches and fonts
+
+Neither holds the game. The private one wants the shader caches copied back from the console into
+`godot/dist/PPSA99798` first, and must not be shared.
 
 ## Licence
 

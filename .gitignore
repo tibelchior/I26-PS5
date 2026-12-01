@@ -1,0 +1,29 @@
+# build output and the packaged title (holds the game files)
+dist/
+**/bin/
+**/obj/
+.godot/
+
+# fetched, never committed (see README.md)
+/upstream/
+/downloads/
+
+# working files: textures made from the game's art, Real-ESRGAN
+/work/*
+!/work/tools/
+__pycache__/
+*.pyc
+*.log
+
+# game data, should it ever be copied here
+i76/
+*.ZFS
+*.ZIX
+
+# macOS, editors, local tool settings
+.DS_Store
+*.bak
+*.orig
+.claude/
+.vscode/
+.idea/

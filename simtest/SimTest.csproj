@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>simtest</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- PS5: turning stack frames into method names ends the title (cause unknown). Without the names a frame reads
+         "eboot!<BaseAddress>+0xNNN"; llvm-addr2line on dist/simtest.symbols.elf gives the method for that number. -->
+    <StackTraceSupport>false</StackTraceSupport>
+    <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PS5: thread statics through the runtime (the console has no ELF TLS for titles), and a bounded heap: the
+         collector's memory is backed in full when reserved (runtime-ps5/patches). The runtime parses the knob as
+         DECIMAL (0x.. reads as zero) and the runtimeopt as HEX. 512 MB heap limit, 1 GB address range. -->
+    <IlcArg Include="--noinlinetls" />
+    <IlcArg Include="--runtimeknob:System.GC.HeapHardLimit=536870912" />
+    <IlcArg Include="--runtimeopt:GCRegionRange=40000000" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../upstream/src/I76.Sim/I76.Sim.csproj" />
+  </ItemGroup>
+  <!-- The simulation finds fields by reflection (savestates, FieldCopy): keep both assemblies whole. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="I76.Sim" />
+    <TrimmerRootAssembly Include="I76.Formats" />
+    <TrimmerRootAssembly Include="simtest" />
+  </ItemGroup>
+</Project>

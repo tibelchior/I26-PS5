@@ -1,0 +1,19 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <!-- PS5 (applies when published ahead of time): the same settings as step 1's simulation test. -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <StackTraceSupport>false</StackTraceSupport>
+    <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PublishAot)' == 'true'">
+    <IlcArg Include="--noinlinetls" />
+    <IlcArg Include="--runtimeknob:System.GC.HeapHardLimit=536870912" />
+    <IlcArg Include="--runtimeopt:GCRegionRange=40000000" />
+    <!-- Godot finds scripts and their members by reflection: keep both assemblies whole. -->
+    <TrimmerRootAssembly Include="GodotSharp" />
+    <TrimmerRootAssembly Include="$(TargetName)" />
+  </ItemGroup>
+</Project>
